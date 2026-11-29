@@ -20,3 +20,9 @@ def test_r3_entradas_invalidas():
         validar_reserva_r3(horas_solicitadas=0, horas_previas_hoy=0, personas=2)
     with pytest.raises(ValueError):
         validar_reserva_r3(horas_solicitadas=2, horas_previas_hoy=-1, personas=2)
+
+
+@pytest.mark.unitaria
+def test_r3_rechaza_mas_de_6_personas_por_sala():
+    assert validar_reserva_r3(horas_solicitadas=2, horas_previas_hoy=0, personas=6) is True
+    assert validar_reserva_r3(horas_solicitadas=2, horas_previas_hoy=0, personas=7) is False
