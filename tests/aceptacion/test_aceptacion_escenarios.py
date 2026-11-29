@@ -42,3 +42,26 @@ def test_escenario_cancelacion_reembolso(pagado, horas_antes, reembolso_esperado
     reembolso = calcular_reembolso(pagado, horas_antes)
     # Entonces el reembolso debe ser de <reembolso_esperado> pesos mexicanos
     assert reembolso == reembolso_esperado
+
+
+from apartalo.reglas import validar_reserva_r3
+
+
+@pytest.mark.aceptacion
+@pytest.mark.parametrize(
+    "horas_previas,horas,personas,permitida",
+    [
+        (0, 4, 6, "si"),
+        (2, 2, 4, "si"),
+        (0, 5, 4, "no"),
+        (3, 2, 3, "no"),
+        (0, 2, 7, "no"),
+    ],
+)
+def test_escenario_limites_r3(horas_previas, horas, personas, permitida):
+    # Dado que el límite diario es de 4 horas y el cupo máximo por sala es de 6 personas
+    esperado = permitida == "si"
+    # Cuando un usuario con <horas_previas> horas previas solicita <horas> horas para <personas> personas
+    resultado = validar_reserva_r3(horas, personas=personas, horas_previas_hoy=horas_previas)
+    # Entonces la reserva debe ser <permitida>
+    assert resultado is esperado
