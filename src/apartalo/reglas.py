@@ -69,4 +69,7 @@ def validar_reserva_r3(
     if (horas_previas_hoy + horas_solicitadas) > MAX_HORAS_POR_DIA:
         return False
 
+    if personas > MAX_PERSONAS_POR_SALA:
+        return False
+
     return True
