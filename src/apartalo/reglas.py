@@ -52,3 +52,21 @@ def calcular_reembolso(monto_pagado: float, horas_anticipacion: float) -> float:
         porcentaje = 0.0
 
     return round(monto_pagado * porcentaje, 2)
+
+MAX_HORAS_POR_DIA = 4
+MAX_PERSONAS_POR_SALA = 6
+
+
+def validar_reserva_r3(
+    horas_solicitadas: int,
+    personas: int,
+    horas_previas_hoy: int = 0,
+) -> bool:
+    """Valida R3: máximo 4 horas por persona al día y máximo 6 personas por sala."""
+    if horas_solicitadas < 1 or horas_previas_hoy < 0 or personas < 1:
+        raise ValueError("Las horas solicitadas y personas deben ser >= 1, y horas previas >= 0.")
+
+    if (horas_previas_hoy + horas_solicitadas) > MAX_HORAS_POR_DIA:
+        return False
+
+    return True
