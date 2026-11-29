@@ -26,3 +26,9 @@ def test_r3_entradas_invalidas():
 def test_r3_rechaza_mas_de_6_personas_por_sala():
     assert validar_reserva_r3(horas_solicitadas=2, horas_previas_hoy=0, personas=6) is True
     assert validar_reserva_r3(horas_solicitadas=2, horas_previas_hoy=0, personas=7) is False
+
+
+@pytest.mark.unitaria
+def test_r3_rechaza_mas_de_6_personas_por_sala():
+    assert validar_reserva_r3(horas_solicitadas=2, horas_previas_hoy=0, personas=6) is True
+    assert validar_reserva_r3(horas_solicitadas=2, horas_previas_hoy=0, personas=7) is False
