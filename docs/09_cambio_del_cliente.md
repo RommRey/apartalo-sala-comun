@@ -49,13 +49,13 @@ Valores límite nuevos que agregué:
 
 | `hora_inicio` | `horas` (y estudiante) | Esperado antes del aviso ($) | Esperado ahora ($) | ¿Mi código actual pasaría? (predicción) | Resultado real |
 | :---: | :---: | :---: | :---: | :---: | :---: |
-| `8` | `1` (no) | `70.00` | `70.00` | ✅ | *(Pendiente Ej. 3)* |
-| `19` | `1` (no) | `70.00` | `70.00` | ✅ | *(Pendiente Ej. 3)* |
-| `20` | `1` (no) | `70.00` | `50.00` | ❌ | *(Pendiente Ej. 3)* |
-| `20` | `3` (no) | `210.00` | `150.00` | ❌ | *(Pendiente Ej. 3)* |
-| `18` | `4` (no) | `210.00` | `1102.00` | ❌ | *(Pendiente Ej. 3)* |
-| `18` | `4` (si) | `126.00` | `114.00` | ❌ | *(Pendiente Ej. 3)* |
-| `19` | `4` (si) | `126.00` | `102.00` | ❌ | *(Pendiente Ej. 3)* |
+| `8` | `1` (no) | `70.00` | `70.00` | ✅ | ✅ Pasó |
+| `19` | `1` (no) | `70.00` | `70.00` | ✅ | ✅ Pasó |
+| `20` | `1` (no) | `70.00` | `50.00` | ❌ | ✅ Pasó |
+| `20` | `3` (no) | `210.00` | `150.00` | ❌ | ✅ Pasó |
+| `18` | `4` (no) | `210.00` | `190.00` | ❌ | ✅ Pasó |
+| `18` | `4` (si) | `126.00` | `114.00` | ❌ | ✅ Pasó |
+| `19` | `4` (si) | `126.00` | `102.00` | ❌ | ✅ Pasó |
 
 ## 9.6 Reflexión: ¿por qué en cascada sería caro?
 En cascada, los requisitos y reglas tarifarias se firman y congelan al inicio del proyecto; modificar el esquema de precios por horario a mitad de camino obligaría a reabrir la fase de análisis, rehacer diseños aprobados y retrabajar código sin red de pruebas automatizadas, disparando costos y retrasos. En cambio, en ágil aplicamos el valor **"Respuesta ante el cambio sobre seguir un plan"**: incorporamos el ajuste como una historia priorizada (`#20`) en el Sprint 2 y validamos el cambio con `pytest` sin romper lo ya entregado.

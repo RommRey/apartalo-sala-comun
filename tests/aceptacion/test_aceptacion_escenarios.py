@@ -10,7 +10,7 @@ from apartalo.reglas import calcular_total_reserva, calcular_reembolso
         (19, 1, "no", 70.00),
         (20, 1, "no", 50.00),
         (20, 3, "no", 150.00),
-        (18, 4, "no", 1102.00),
+        (18, 4, "no", 190.00),
         (18, 4, "si", 114.00),
         (19, 4, "si", 102.00),
     ],
