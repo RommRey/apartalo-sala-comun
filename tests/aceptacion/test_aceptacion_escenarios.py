@@ -4,21 +4,22 @@ from apartalo.reglas import calcular_total_reserva, calcular_reembolso
 
 @pytest.mark.aceptacion
 @pytest.mark.parametrize(
-    "horas,estudiante,total_esperado",
+    "hora_inicio,horas,estudiante,total_esperado",
     [
-        (1, "no", 70.00),
-        (3, "no", 210.00),
-        (4, "no", 210.00),
-        (4, "si", 126.00),
-        (5, "si", 168.00),
-        (1, "si", 42.00),
+        (8, 1, "no", 70.00),
+        (19, 1, "no", 70.00),
+        (20, 1, "no", 50.00),
+        (20, 3, "no", 150.00),
+        (18, 4, "no", 190.00),
+        (18, 4, "si", 114.00),
+        (19, 4, "si", 90.00),
     ],
 )
-def test_escenario_tarifa_reserva(horas, estudiante, total_esperado):
-    # Dado que la tarifa base por hora es de 70 pesos mexicanos
+def test_escenario_tarifa_reserva(hora_inicio, horas, estudiante, total_esperado):
+    # Dado que las salas abren de 8:00 a 23:00 con tarifa de 70 pesos antes de las 20:00 y 50 pesos desde las 20:00
     es_est = estudiante == "si"
-    # Cuando reservo una sala por <horas> horas y mi condición de estudiante es <estudiante>
-    total = calcular_total_reserva(horas, es_estudiante=es_est)
+    # Cuando reservo una sala iniciando a las <hora_inicio> horas por <horas> horas y mi condición de estudiante es <estudiante>
+    total = calcular_total_reserva(horas, hora_inicio=hora_inicio, es_estudiante=es_est)
     # Entonces el total a pagar debe ser <total_esperado> pesos mexicanos
     assert total == total_esperado
 
